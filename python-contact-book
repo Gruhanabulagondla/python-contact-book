@@ -1,0 +1,54 @@
+contacts = {}
+
+def add_contact(name, phone, email):
+    contacts[name] = {
+        "phone": phone,
+        "email": email
+    }
+    print("Contact added successfully!")
+
+
+def view_contacts():
+    if len(contacts) == 0:
+        print("No contacts found.")
+    else:
+        print("\n--- Contact List ---")
+        for name, details in contacts.items():
+            print("Name:", name)
+            print("Phone:", details["phone"])
+            print("Email:", details["email"])
+
+
+def search_contact(name):
+    if name in contacts:
+        print("\nContact Found!")
+        print("Name:", name)
+        print("Phone:", contacts[name]["phone"])
+        print("Email:", contacts[name]["email"])
+    else:
+        print("Contact not found.")
+
+
+def delete_contact(name):
+    if name in contacts:
+        del contacts[name]
+        print("Contact deleted successfully!")
+    else:
+        print("Contact not found.")
+
+
+# Add contacts
+add_contact("Rahul", "9876543210", "rahul@gmail.com")
+add_contact("Priya", "9876501234", "priya@gmail.com")
+
+# View contacts
+view_contacts()
+
+# Search contact
+search_contact("Rahul")
+
+# Delete contact
+delete_contact("Priya")
+
+# View contacts again
+view_contacts()
